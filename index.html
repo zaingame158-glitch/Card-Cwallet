@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بطاقة ولاء Cwallet</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #0a1f2c;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      color: #fff;
+    }
+    .card {
+      width: 100%;
+      max-width: 720px;
+      background: linear-gradient(135deg, #0b3c4d 0%, #07202e 60%, #0a4d5c 100%);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(56, 239, 125, 0.25);
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .title h1 { margin: 0; font-size: 24px; color: #ffffff; }
+    .title .en { font-size: 13px; letter-spacing: 2px; color: #64ffda; font-weight: bold; }
+    .title p { margin: 6px 0 0; font-size: 12px; color: #d0f0f5; }
+
+    .brand-logo {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      flex-shrink: 0;
+    }
+    .brand-logo svg {
+      width: 82px;
+      height: auto;
+      display: block;
+    }
+
+    .inputs-box {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 14px 16px;
+      color: #0b2b38;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .field {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1.5px solid #e0e7eb;
+    }
+    .field:last-child { border-bottom: none; }
+    .field label {
+      font-weight: bold;
+      font-size: 13px;
+      white-space: nowrap;
+      min-width: 145px;
+    }
+    .field input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 15px;
+      font-weight: 600;
+      color: #0b3c4d;
+      background: transparent;
+      width: 100%;
+    }
+    .stamps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 480px) {
+      .stamps { grid-template-columns: repeat(2, 1fr); }
+      .title h1 { font-size: 20px; }
+      .brand-logo svg { width: 70px; }
+    }
+    .stamp-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 3px solid #2dd4bf;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: bold;
+      color: #99f6e4;
+      background: rgba(45, 212, 191, 0.08);
+      transition: all 0.2s ease;
+    }
+    .stamp-item.reward .circle { border-color: #34d399; color: #a7f3d0; }
+    .stamp-item.checked .circle {
+      background: linear-gradient(135deg, #00c6ff, #00e676);
+      color: #062834;
+      border-color: #ffffff;
+      box-shadow: 0 0 15px rgba(0, 230, 118, 0.6);
+    }
+    .label-ar { font-size: 12px; font-weight: bold; }
+    .label-en { font-size: 10px; color: #b2ebf2; }
+    .checkbox {
+      width: 28px;
+      height: 28px;
+      border: 2px solid #99f6e4;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: bold;
+      color: transparent;
+      background: rgba(255,255,255,0.06);
+      transition: all 0.2s ease;
+    }
+    .stamp-item.checked .checkbox {
+      background: #00e676;
+      border-color: #00e676;
+      color: #062834;
+    }
+    .banner {
+      border: 1.5px solid #2dd4bf;
+      border-radius: 999px;
+      padding: 8px 14px;
+      text-align: center;
+      font-size: 12px;
+      color: #e0f7fa;
+      background: rgba(45, 212, 191, 0.1);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 16px;
+      width: 100%;
+      max-width: 720px;
+    }
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-save { background: #00e676; color: #062834; }
+    .btn-new { background: #38bdf8; color: #062834; }
+    .btn-print { background: #ffffff; color: #0b3c4d; }
+    .msg { margin-top: 8px; font-size: 13px; color: #69f0ae; min-height: 18px; }
+    .saved-list {
+      margin-top: 16px;
+      width: 100%;
+      max-width: 720px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .saved-list h3 { margin: 0 0 10px; font-size: 15px; color: #64ffda; }
+    .customer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      background: rgba(0,0,0,0.2);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .customer-row button { padding: 5px 10px; font-size: 12px; }
+    .btn-del { background: #ef4444; color: #fff; }
+    .btn-load { background: #2dd4bf; color: #062834; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .actions, .saved-list, .msg { display: none; }
+      .card { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="header">
+      <div class="title">
+        <h1>بطاقة ولاء</h1>
+        <div class="en">LOYALTY CARD</div>
+        <p>اشتري 4 مرات واحصل على هدية أو خصم خاص!</p>
+      </div>
+
+      <div class="brand-logo" aria-label="Cwallet Mobile Store">
+        <svg viewBox="0 0 220 245" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="phoneGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0055b3"/>
+              <stop offset="50%" stop-color="#008996"/>
+              <stop offset="100%" stop-color="#19d483"/>
+            </linearGradient>
+            <linearGradient id="cwMain" x1="0%" y1="30%" x2="100%" y2="60%">
+              <stop offset="0%" stop-color="#0052b4"/>
+              <stop offset="35%" stop-color="#0095d9"/>
+              <stop offset="65%" stop-color="#1ad18a"/>
+              <stop offset="100%" stop-color="#00689e"/>
+            </linearGradient>
+            <linearGradient id="cwHighlight" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#38d4ff"/>
+              <stop offset="50%" stop-color="#4ef59b"/>
+              <stop offset="100%" stop-color="#22e39a"/>
+            </linearGradient>
+            <linearGradient id="cwShadow" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#003d7a"/>
+              <stop offset="50%" stop-color="#007a78"/>
+              <stop offset="100%" stop-color="#00447c"/>
+            </linearGradient>
+          </defs>
+
+          <rect x="66" y="14" width="96" height="162" rx="18" fill="none" stroke="url(#phoneGrad)" stroke-width="6.5"/>
+          <path d="M90 14 H138 L134 25 C133 27 131 28 129 28 H99 C97 28 95 27 94 25 Z" fill="url(#phoneGrad)"/>
+          <rect x="106" y="19" width="14" height="3" rx="1.5" fill="#ffffff"/>
+          <circle cx="125" cy="20.5" r="1.8" fill="#ffffff"/>
+          <rect x="102" y="160" width="24" height="9" rx="4.5" fill="none" stroke="url(#phoneGrad)" stroke-width="3"/>
+
+          <path d="M126 112 C136 135, 146 154, 162 152 C175 150, 186 125, 198 92 C182 94, 172 114, 162 134 C153 122, 146 105, 138 98 Z" fill="url(#cwShadow)"/>
+          <path d="M24 102 C22 60, 56 34, 96 42 C116 46, 130 58, 132 70 C122 56, 98 48, 74 54 C46 62, 32 86, 36 114 Z" fill="url(#cwHighlight)"/>
+          <path d="M132 70 C134 80, 122 86, 112 80 C94 64, 62 62, 48 84 C36 104, 48 134, 76 138 C98 140, 106 114, 118 98 C126 88, 138 88, 145 100 C152 114, 156 136, 165 136 C175 136, 182 88, 206 82 C192 98, 185 152, 162 154 C144 156, 138 130, 130 112 C122 128, 108 156, 76 156 C38 156, 18 124, 22 88 C26 52, 62 34, 98 42 C116 46, 129 58, 132 70 Z" fill="url(#cwMain)"/>
+          <path d="M164 136 C172 122, 180 86, 206 82 C196 82, 178 88, 164 136 Z" fill="url(#cwHighlight)"/>
+
+          <text x="110" y="212" text-anchor="middle" fill="#00487c" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="44" letter-spacing="-1">cwallet</text>
+          <text x="110" y="233" text-anchor="middle" fill="#062b44" font-family="'Segoe UI', Arial, sans-serif" font-weight="600" font-size="16" letter-spacing="1.8">MOBILE STORE</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="inputs-box">
+      <div class="field">
+        <label for="custName">اسم الزبون / Name :</label>
+        <input type="text" id="custName" placeholder="اكتب اسم الزبون هنا..." />
+      </div>
+      <div class="field">
+        <label for="custPhone">رقم الهاتف / Phone :</label>
+        <input type="tel" id="custPhone" placeholder="09xxxxxxxx" />
+      </div>
+    </div>
+
+    <div class="stamps" id="stampsContainer">
+      <div class="stamp-item" data-index="0" onclick="toggleStamp(0)">
+        <div class="circle">1</div>
+        <div class="label-ar">الشراء الأول</div>
+        <div class="label-en">1st Purchase</div>
+        <div class="checkbox">✓</div>
+      </div>
+      <div class="stamp-item" data-index="1" onclick="toggleStamp(1)">
+        <div class="circle">2</div>
+        <div class="label-ar">الشراء الثاني</div>
+        <div class="label-en">2nd Purchase</div>
+        <div class="checkbox">✓</div>
+      </div>
+      <div class="stamp-item" data-index="2" onclick="toggleStamp(2)">
+        <div class="circle">3</div>
+        <div class="label-ar">الشراء الثالث</div>
+        <div class="label-en">3rd Purchase</div>
+        <div class="checkbox">✓</div>
+      </div>
+      <div class="stamp-item reward" data-index="3" onclick="toggleStamp(3)">
+        <div class="circle">🎁</div>
+        <div class="label-ar">الشراء الرابع (هدية!)</div>
+        <div class="label-en">4th Purchase (Reward!)</div>
+        <div class="checkbox">✓</div>
+      </div>
+    </div>
+
+    <div class="banner" id="bannerText">
+      احصل على الهدية عند إتمام 4 مشتريات / Collect 4 stamps to redeem your reward!
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn-save" onclick="saveCustomer()">💾 حفظ الزبون</button>
+    <button class="btn-new" onclick="newCard()">➕ بطاقة جديدة</button>
+    <button class="btn-print" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+  </div>
+  <div class="msg" id="statusMsg"></div>
+
+  <div class="saved-list">
+    <h3>سجل الزبائن المحفوظين</h3>
+    <div id="customersList">لا يوجد زبائن محفوظون بعد.</div>
+  </div>
+
+  <script>
+    let checks = [false, false, false, false];
+    const STORAGE_KEY = 'cwallet_loyalty_customers';
+
+    function renderStamps() {
+      const items = document.querySelectorAll('.stamp-item');
+      let count = 0;
+      items.forEach((el, i) => {
+        if (checks[i]) {
+          el.classList.add('checked');
+          count++;
+        } else {
+          el.classList.remove('checked');
+        }
+      });
+      const banner = document.getElementById('bannerText');
+      if (count === 4) {
+        banner.textContent = '🎉 مبروك! الزبون يستحق الهدية أو الخصم الخاص الآن!';
+      } else {
+        banner.textContent = `تم إتمام ${count} من 4 مشتريات — احصل على الهدية عند إتمام 4 مشتريات!`;
+      }
+    }
+
+    function toggleStamp(index) {
+      checks[index] = !checks[index];
+      renderStamps();
+    }
+
+    function getCustomers() {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    }
+
+    function saveCustomer() {
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const msg = document.getElementById('statusMsg');
+
+      if (!name || !phone) {
+        msg.textContent = '⚠️ يرجى إدخال اسم الزبون ورقم الهاتف أولاً.';
+        return;
+      }
+
+      const customers = getCustomers();
+      const existingIndex = customers.findIndex(c => c.phone === phone);
+      const record = { name, phone, checks: [...checks] };
+
+      if (existingIndex >= 0) {
+        customers[existingIndex] = record;
+        msg.textContent = `✅ تم تحديث بيانات الزبون: ${name}`;
+      } else {
+        customers.unshift(record);
+        msg.textContent = `✅ تم حفظ الزبون: ${name}`;
+      }
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(customers));
+      renderCustomersList();
+    }
+
+    function loadCustomer(phone) {
+      const c = getCustomers().find(item => item.phone === phone);
+      if (!c) return;
+      document.getElementById('custName').value = c.name;
+      document.getElementById('custPhone').value = c.phone;
+      checks = [...c.checks];
+      renderStamps();
+      document.getElementById('statusMsg').textContent = `تم فتح بطاقة: ${c.name}`;
+    }
+
+    function deleteCustomer(phone) {
+      const customers = getCustomers().filter(c => c.phone !== phone);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(customers));
+      renderCustomersList();
+    }
+
+    function newCard() {
+      document.getElementById('custName').value = '';
+      document.getElementById('custPhone').value = '';
+      checks = [false, false, false, false];
+      renderStamps();
+      document.getElementById('statusMsg').textContent = '';
+    }
+
+    function renderCustomersList() {
+      const listEl = document.getElementById('customersList');
+      const customers = getCustomers();
+      if (customers.length === 0) {
+        listEl.textContent = 'لا يوجد زبائن محفوظون بعد.';
+        return;
+      }
+      listEl.innerHTML = customers.map(c => {
+        const count = c.checks.filter(Boolean).length;
+        return `
+          <div class="customer-row">
+            <div>
+              <strong>${c.name}</strong> — ${c.phone} (${count}/4 ✓)
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn-load" onclick="loadCustomer('${c.phone}')">فتح</button>
+              <button class="btn-del" onclick="deleteCustomer('${c.phone}')">حذف</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    renderStamps();
+    renderCustomersList();
+  </script>
+</body>
+</html>
